@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация — AppScope{% endblock %}
+
+{% block content %}
+
+<h2>Создание аккаунта</h2>
+
+<form action="/register" method="post">
+
+    <label>Имя пользователя</label>
+    <input type="text" name="username" required minlength="3">
+
+    <label>Email</label>
+    <input type="email" name="email" required>
+
+    <label>Пароль</label>
+    <input type="password" name="password" required minlength="6">
+
+    <button type="submit">Зарегистрироваться</button>
+
+</form>
+
+<p>Уже есть аккаунт? <a href="/login">Войти</a></p>
+
+{% endblock %}

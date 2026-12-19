@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Редактирование — AppScope{% endblock %}
+
+{% block content %}
+
+<h2>Редактирование приложения</h2>
+
+<form action="/admin/applications/{{ application.id }}/edit" method="post">
+
+    <label>Название</label>
+    <input type="text" name="name" value="{{ application.name }}" required>
+
+    <label>Описание</label>
+    <textarea name="description">{{ application.description or "" }}</textarea>
+
+    <label>Категория</label>
+    <select name="category_id">
+        {% for category in categories %}
+            <option value="{{ category.id }}"
+                {% if category.id == application.category_id %}selected{% endif %}>
+                {{ category.name }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <label>Разработчик</label>
+    <select name="developer_id">
+        {% for developer in developers %}
+            <option value="{{ developer.id }}"
+                {% if developer.id == application.developer_id %}selected{% endif %}>
+                {{ developer.name }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <label>Цена</label>
+    <input type="number" name="price" value="{{ application.price }}" min="0" step="0.01">
+
+    <label>Рейтинг</label>
+    <input type="number" name="rating" value="{{ application.rating }}" min="0" max="5" step="0.1">
+
+    <label>Скачивания</label>
+    <input type="number" name="downloads" value="{{ application.downloads }}" min="0">
+
+    <label>Платформа</label>
+    <input type="text" name="platform" value="{{ application.platform or '' }}">
+
+    <button type="submit">Сохранить изменения</button>
+
+</form>
+
+{% endblock %}

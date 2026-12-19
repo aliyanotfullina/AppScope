@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Каталог — AppScope{% endblock %}
+
+{% block content %}
+
+<h2>Каталог мобильных приложений</h2>
+
+<div class="search-box">
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Введите название приложения..."
+    >
+    <button type="button" id="searchButton">Найти</button>
+</div>
+
+<p>Всего приложений: {{ applications|length }}</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Название</th>
+            <th>Описание</th>
+            <th>Рейтинг</th>
+            <th>Цена</th>
+            <th>Скачивания</th>
+            <th>Платформа</th>
+            <th>Подробнее</th>
+            {% if request.session.get("role") == "admin" %}
+                <th>Действия</th>
+            {% endif %}
+        </tr>
+    </thead>
+
+    <tbody id="applicationsTable">
+        {% for app in applications %}
+        <tr>
+            <td>{{ app.name }}</td>
+            <td>{{ app.description }}</td>
+            <td>{{ app.rating }}</td>
+            <td>{{ app.price }}</td>
+            <td>{{ app.downloads }}</td>
+            <td>{{ app.platform }}</td>
+            <td>
+                <a href="/applications/{{ app.id }}">Подробнее</a>
+            </td>
+
+            {% if request.session.get("role") == "admin" %}
+            <td>
+                <a href="/admin/applications/{{ app.id }}/edit">
+                    Редактировать
+                </a>
+
+                <form action="/admin/applications/{{ app.id }}/delete"
+                      method="post">
+                    <button type="submit">Удалить</button>
+                </form>
+            </td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<script>
+const searchInput = document.getElementById("searchInput");
+const applicationsTable = document.getElementById("applicationsTable");
+const searchButton = document.getElementById("searchButton");
+
+async function searchApplications() {
+    const response = await fetch(
+        `/api/applications?q=${encodeURIComponent(searchInput.value)}`
+    );
+
+    const applications = await response.json();
+
+    applicationsTable.innerHTML = "";
+
+    applications.forEach(app => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${app.name}</td>
+            <td>${app.description || ""}</td>
+            <td>${app.rating}</td>
+            <td>${app.price}</td>
+            <td>${app.downloads}</td>
+            <td>${app.platform || ""}</td>
+            <td>
+                <a href="/applications/${app.id}">Подробнее</a>
+            </td>
+            {% if request.session.get("role") == "admin" %}
+            <td>
+                <a href="/admin/applications/${app.id}/edit">
+                    Редактировать
+                </a>
+                <form action="/admin/applications/${app.id}/delete" method="post">
+                    <button type="submit">Удалить</button>
+                </form>
+            </td>
+            {% endif %}
+        `;
+
+        applicationsTable.appendChild(row);
+    });
+}
+
+searchButton.addEventListener("click", searchApplications);
+
+searchInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        searchApplications();
+    }
+});
+
+</script>
+
+{% endblock %}

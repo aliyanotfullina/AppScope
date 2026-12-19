@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <title>{% block title %}AppScope{% endblock %}</title>
+</head>
+<body>
+
+<header>
+    <h1><a href="/" class="logo">AppScope</a></h1>
+    <p>Платформа анализа мобильных приложений</p>
+
+    <nav>
+    <a href="/">Каталог</a>
+
+    {% if request.session.get("role") == "admin" %}
+        <a href="/admin/upload">Загрузить CSV</a>
+    {% endif %}
+
+    {% if request.session.get("user_id") %}
+        <a href="/logout">Выйти</a>
+    {% else %}
+        <a href="/register">Регистрация</a>
+        <a href="/login">Вход</a>
+    {% endif %}
+</nav>
+</header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+</body>
+</html>

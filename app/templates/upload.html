@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Импорт данных — AppScope{% endblock %}
+
+{% block content %}
+
+<h2>Импорт приложений</h2>
+
+<p>Выберите CSV-файл для загрузки в базу данных.</p>
+
+<form action="/admin/upload" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".csv" required>
+    <button type="submit">Загрузить и импортировать</button>
+</form>
+
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}{{ application.name }} — AppScope{% endblock %}
+
+{% block content %}
+
+<h2>{{ application.name }}</h2>
+
+<div class="application-details">
+
+    <p>
+        <strong>Описание:</strong>
+        {{ application.description or "Описание отсутствует" }}
+    </p>
+
+    <p>
+        <strong>Категория:</strong>
+        {{ category.name if category else "Не указана" }}
+    </p>
+
+    <p>
+        <strong>Разработчик:</strong>
+        {{ developer.name if developer else "Не указан" }}
+    </p>
+
+    <p>
+        <strong>Рейтинг:</strong>
+        {{ application.rating }}
+    </p>
+
+    <p>
+        <strong>Цена:</strong>
+        {{ application.price }}
+    </p>
+
+    <p>
+        <strong>Количество скачиваний:</strong>
+        {{ application.downloads }}
+    </p>
+
+    <p>
+        <strong>Платформа:</strong>
+        {{ application.platform }}
+    </p>
+
+</div>
+
+<a href="/">Вернуться в каталог</a>
+
+{% if request.session.get("role") == "admin" %}
+    <p>
+        <a href="/admin/applications/{{ application.id }}/edit">
+            Редактировать приложение
+        </a>
+    </p>
+{% endif %}
+
+{% endblock %}
